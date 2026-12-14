@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إعلاني ويب | تسويق رقمي وتصميم مواقع احترافي</title>
 <meta name="description" content="إعلاني ويب: تصميم مواقع، إدارة حسابات السوشيال ميديا، حملات إعلانية، وهوية بصرية. حلول تسويق رقمي متكاملة لنمو أعمالك.">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="إعلاني ويب">
+<meta property="og:title" content="إعلاني ويب | تسويق رقمي وتصميم مواقع احترافي">
+<meta property="og:description" content="تصميم مواقع، إدارة حسابات التواصل، وحملات إعلانية مدروسة في السعودية.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "إعلاني ويب",
+  "telephone": "+966559305754",
+  "email": "info@e3laniweb.com",
+  "areaServed": {"@type": "Country", "name": "السعودية"},
+  "description": "تصميم مواقع، إدارة حسابات التواصل الاجتماعي، وحملات إعلانية ممولة."
+}
+</script>
 <style>
 :root{
   --bg:#0b0f17;
@@ -77,7 +94,7 @@ nav{
 .nav-links a{font-size:15px;color:var(--muted);transition:.2s}
 .nav-links a:hover{color:var(--accent)}
 .nav-cta{display:flex;align-items:center;gap:14px}
-.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0;padding:6px}
 .burger span{width:24px;height:2px;background:var(--text)}
 
 /* Hero */
@@ -274,11 +291,55 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 2
   .nav-links{display:none}
   .burger{display:flex}
 }
+@media(max-width:900px){
+  .nav-links.show{
+    display:flex;flex-direction:column;gap:0;
+    position:absolute;top:100%;right:0;left:0;
+    background:var(--bg2);border-bottom:1px solid var(--border);
+    padding:8px 24px 16px;
+  }
+  .nav-links.show a{display:block;padding:12px 0;font-size:16px;color:var(--text)}
+}
 @media(max-width:560px){
+  .hero{padding:140px 0 70px}
   .hero h1{font-size:34px}
+  .hero-visual{height:320px}
+  .mock-card{width:160px;padding:12px}
+  .mock-card.c1{top:16px;right:16px}
+  .mock-card.c2{bottom:24px;left:12px;width:150px}
+  .hero-stats{gap:24px}
   .services-grid,.packages-grid,.portfolio-grid,.testi-grid,.row2{grid-template-columns:1fr}
   section{padding:60px 0}
-  .cta{padding:40px 24px}
+  .cta{padding:40px 24px;margin:0}
+  .nav-cta .btn-primary{padding:10px 16px;font-size:13px}
+  .footer-grid{grid-template-columns:1fr}
+}
+
+/* Accessibility & polish */
+section[id],.process,footer{scroll-margin-top:90px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.form-status{font-size:14px;color:var(--accent);min-height:1.4em}
+.wa-float{
+  position:fixed;bottom:24px;left:24px;z-index:90;
+  width:58px;height:58px;border-radius:50%;
+  background:#25d366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 28px rgba(37,211,102,.35);
+  font-weight:900;font-size:13px;
+}
+.wa-float:hover{transform:translateY(-3px)}
+.wa-float svg{width:30px;height:30px;fill:currentColor}
+.social-row span{
+  width:40px;height:40px;border-radius:10px;background:var(--card);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--muted);
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
@@ -287,7 +348,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 2
 <header>
   <nav>
     <a href="#top" class="logo">إعلاني<span>.</span>ويب</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="main-nav">
       <li><a href="#services">خدماتنا</a></li>
       <li><a href="#packages">الباقات</a></li>
       <li><a href="#portfolio">أعمالنا</a></li>
@@ -297,9 +358,10 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 2
     </ul>
     <div class="nav-cta">
       <a href="#contact" class="btn btn-primary">احصل على عرض سعر</a>
-      <div class="burger" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+      <button type="button" class="burger" aria-label="القائمة" aria-expanded="false" aria-controls="main-nav"
+        onclick="var n=document.querySelector('.nav-links');var o=n.classList.toggle('show');this.setAttribute('aria-expanded',o)">
         <span></span><span></span><span></span>
-      </div>
+      </button>
     </div>
   </nav>
 </header>
@@ -314,6 +376,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 2
         <a href="#contact" class="btn btn-primary">ابدأ مشروعك الآن</a>
         <a href="#portfolio" class="btn btn-outline">شاهد أعمالنا</a>
       </div>
+      <!-- TODO(تأكيد صاحب المشروع): الأرقام (+120 مشروع، +80 عميل، +164%، ROAS 4.3x) غير مؤكدة في المستودع. حدّثها بأرقام حقيقية أو احذفها. -->
       <div class="hero-stats">
         <div class="stat"><h3>+120</h3><p>مشروع منجز</p></div>
         <div class="stat"><h3>+80</h3><p>عميل سعيد</p></div>
@@ -459,6 +522,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 2
   </div>
 </section>
 
+<!-- TODO(تأكيد صاحب المشروع): بطاقات الأعمال أدناه توضيحية (أيقونات وعناوين عامة) وليست مشاريع منجزة. استبدلها بأعمال حقيقية مع إذن العميل، أو أخفِ القسم. -->
 <section id="portfolio">
   <div class="container">
     <div class="section-head">
@@ -477,6 +541,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 2
   </div>
 </section>
 
+<!-- TODO(تأكيد صاحب المشروع): آراء العملاء الثلاثة وأسماؤهم يبدو أنها نموذجية. لا تُنشر كآراء حقيقية قبل التحقق منها من العملاء أنفسهم. -->
 <section id="testimonials">
   <div class="container">
     <div class="section-head">
@@ -556,29 +621,32 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 2
         <div><h4>الموقع</h4><p>المملكة العربية السعودية</p></div>
       </div>
       <div class="social-row">
-        <a href="#" title="تيك توك">TT</a>
-        <a href="#" title="انستقرام">IG</a>
-        <a href="#" title="سناب شات">SC</a>
-        <a href="#" title="واتساب">WA</a>
+        <span title="تيك توك" aria-label="تيك توك">TT</span>
+        <span title="انستقرام" aria-label="انستقرام">IG</span>
+        <span title="سناب شات" aria-label="سناب شات">SC</span>
+        <a href="https://wa.me/966559305754" title="واتساب" aria-label="تواصل معنا عبر واتساب" target="_blank" rel="noopener">WA</a>
       </div>
+      <p style="margin-top:22px;color:var(--muted);font-size:14px">أو تواصل مباشرة عبر <a href="https://wa.me/966559305754" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">واتساب</a> وسنرد عليك خلال 24 ساعة.</p>
     </div>
-    <form onsubmit="return handleSubmit(event)">
+    <form onsubmit="return handleSubmit(event)" novalidate>
       <div class="row2">
-        <input type="text" placeholder="الاسم الكامل" required>
-        <input type="tel" placeholder="رقم الجوال" required>
+        <div><label class="sr-only" for="f-name">الاسم الكامل</label><input id="f-name" name="name" type="text" placeholder="الاسم الكامل" autocomplete="name" required></div>
+        <div><label class="sr-only" for="f-phone">رقم الجوال</label><input id="f-phone" name="phone" type="tel" placeholder="رقم الجوال" autocomplete="tel" inputmode="tel" required></div>
       </div>
-      <input type="email" placeholder="البريد الإلكتروني">
-      <select>
-        <option>نوع الخدمة المطلوبة</option>
+      <div><label class="sr-only" for="f-email">البريد الإلكتروني</label><input id="f-email" name="email" type="email" placeholder="البريد الإلكتروني (اختياري)" autocomplete="email"></div>
+      <div><label class="sr-only" for="f-service">نوع الخدمة المطلوبة</label>
+      <select id="f-service" name="service">
+        <option value="" disabled selected>نوع الخدمة المطلوبة</option>
         <option>تصميم موقع</option>
         <option>إدارة حسابات تواصل اجتماعي</option>
         <option>حملة إعلانية</option>
         <option>موشن جرافيك / فيديو</option>
         <option>أخرى</option>
-      </select>
-      <textarea placeholder="أخبرنا عن مشروعك..."></textarea>
+      </select></div>
+      <div><label class="sr-only" for="f-msg">تفاصيل المشروع</label><textarea id="f-msg" name="message" placeholder="أخبرنا عن مشروعك..."></textarea></div>
       <button type="submit" class="btn btn-primary">إرسال الطلب</button>
-      <p class="form-note">* هذا نموذج تجريبي ضمن الموقع، يحتاج ربطه بخدمة استقبال فعلية (بريد/واتساب API) قبل الاستخدام الحقيقي.</p>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <p class="form-note">* يُرسل الطلب حاليًا كرسالة واتساب مُعبأة مسبقًا. يمكنك أيضًا مراسلتنا مباشرة على واتساب.</p>
     </form>
   </div>
 </section>
@@ -623,11 +691,36 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 2
   </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/966559305754" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.6 2.6 0 0 0-.8 2 4.5 4.5 0 0 0 1 2.4 10.2 10.2 0 0 0 3.9 3.5c1.4.6 2 .6 2.7.5a2.3 2.3 0 0 0 1.5-1.1 1.9 1.9 0 0 0 .1-1.1c-.1-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
 <script>
+// نموذج التواصل: يفتح واتساب برسالة مُعبأة مسبقًا، ولا يرسل أي بيانات إلى خادم.
 function handleSubmit(e){
   e.preventDefault();
-  alert('شكرًا لتواصلك معنا! سنقوم بالرد عليك خلال 24 ساعة.\n(نموذج تجريبي - اربطه بخدمة استقبال فعلية)');
-  e.target.reset();
+  var f = e.target;
+  var name = f.name.value.trim();
+  var phone = f.phone.value.trim();
+  var status = document.getElementById('form-status');
+  if(!name || !phone){
+    status.textContent = 'يرجى إدخال الاسم ورقم الجوال.';
+    (name ? f.phone : f.name).focus();
+    return false;
+  }
+  var lines = [
+    'طلب خدمة من موقع إعلاني ويب',
+    'الاسم: ' + name,
+    'الجوال: ' + phone,
+  ];
+  var email = f.email.value.trim();
+  if(email) lines.push('البريد: ' + email);
+  if(f.service.value) lines.push('نوع الخدمة: ' + f.service.value);
+  var msg = f.message.value.trim();
+  if(msg) lines.push('تفاصيل المشروع: ' + msg);
+  window.open('https://wa.me/966559305754?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  status.textContent = 'تم فتح واتساب ببيانات طلبك. أرسل الرسالة لإكمال الطلب.';
+  f.reset();
   return false;
 }
 </script>
